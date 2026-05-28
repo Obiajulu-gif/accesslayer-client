@@ -170,4 +170,22 @@ describe('ProfileTabPillGroup – hash routing enabled', () => {
 			);
 		}
 	});
+
+	it('uses the shared focus-visible ring classes for keyboard tab focus', () => {
+		const onTabChange = vi.fn();
+		render(
+			<ProfileTabPillGroup
+				tabs={TABS}
+				activeTab="overview"
+				onTabChange={onTabChange}
+			/>
+		);
+
+		const tab = screen.getByRole('tab', { name: 'Overview' });
+
+		expect(tab).toHaveClass('focus-visible:border-ring');
+		expect(tab).toHaveClass('focus-visible:ring-ring/50');
+		expect(tab).toHaveClass('focus-visible:ring-[3px]');
+		expect(tab).toHaveClass('focus-visible:ring-offset-2');
+	});
 });
